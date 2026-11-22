@@ -1,0 +1,116 @@
+================================================================================
+DAFTAR LENGKAP HALAMAN WEBSITE & FORM BUILDER ARTPHORIA
+Festival Seni & Kesadaran Psikologi "Echoes of the Mind"
+Domain Target: https://artphoria.applab.web.id
+================================================================================
+
+A. HALAMAN PUBLIK (WEBSITE UTAMA ARTPHORIA)
+--------------------------------------------------------------------------------
+1. Beranda (Landing Page)
+   URL Path    : /
+   URL Lengkap : https://artphoria.applab.web.id/
+   Deskripsi   : Halaman utama yang memuat Hero Section, Filosofi "Echoes of the Mind",
+                 cuplikan pameran, statistik festival, highlight kegiatan, dan CTA.
+
+2. Tentang Kami
+   URL Path    : /tentang
+   URL Lengkap : https://artphoria.applab.web.id/tentang
+   Deskripsi   : Informasi mendalam seputar sejarah, visi, misi, nilai utama, serta tim
+                 kuratorial dan penggerak di balik festival Artphoria.
+
+3. Kegiatan & Agenda Festival
+   URL Path    : /kegiatan
+   URL Lengkap : https://artphoria.applab.web.id/kegiatan
+   Deskripsi   : Detail 4 pilar program utama: Pameran Seni Interaktif, Talkshow Psikologi,
+                 Workshop Seni Terapi (Art Therapy), dan Malam Penganugerahan Karya.
+
+4. Timeline & Jadwal Pelaksanaan
+   URL Path    : /timeline
+   URL Lengkap : https://artphoria.applab.web.id/timeline
+   Deskripsi   : Peta jalan linimasa acara dari masa submisi karya, seleksi kurasi,
+                 pelaksanaan pameran, hingga penutupan.
+
+5. Peluang Kemitraan (Partnership & Sponsorship)
+   URL Path    : /partnership
+   URL Lengkap : https://artphoria.applab.web.id/partnership
+   Deskripsi   : Panduan kolaborasi bagi instansi, sponsor, media partner, serta tenant
+                 komunitas untuk berkolaborasi bersama Artphoria.
+
+6. Galeri Dokumentasi & Karya
+   URL Path    : /galeri
+   URL Lengkap : https://artphoria.applab.web.id/galeri
+   Deskripsi   : Galeri visual menampilkan dokumentasi instalasi seni, karya terpilih,
+                 dan potret interaksi pengunjung festival.
+
+7. Kontak & FAQ
+   URL Path    : /kontak
+   URL Lengkap : https://artphoria.applab.web.id/kontak
+   Deskripsi   : Pusat bantuan pengunjung berisi formulir pesan narahubung langsung,
+                 lokasi acara, serta jawaban atas pertanyaan umum (FAQ).
+
+
+B. HALAMAN FORMULIR & UJIAN (AKSES PESERTA / PUBLIK)
+--------------------------------------------------------------------------------
+1. Gerbang Masuk Kode Form (4 Digit PIN)
+   URL Path    : /f
+   URL Lengkap : https://artphoria.applab.web.id/f
+   Akses Menu  : Navbar -> "Form & Ujian"
+   Deskripsi   : Halaman antarmuka khusus bagi siswa / peserta untuk memasukkan 4 digit
+                 angka (contoh: 2026) untuk langsung diarahkan ke form yang dituju
+                 tanpa perlu menghafal URL yang panjang.
+
+2. Halaman Pengisian Formulir Publik
+   URL Path    : /f/[slug]
+   URL Lengkap : https://artphoria.applab.web.id/f/2026
+   Deskripsi   : Tampilan formulir interaktif responsif untuk pengisian survei/ujian.
+                 Mendukung 7 tipe pertanyaan (Teks Pendek, Paragraf/Esai, Pilihan Ganda,
+                 Kotak Centang/Checkbox, Dropdown, Skala Linier 1-5, dan Pilihan Tanggal).
+                 Dilengkapi validasi input instan, rate limit anti-spam, dan pesan sukses.
+
+
+C. HALAMAN ADMINISTRATOR (PENGELOLA FORMULIR & ANALITIK)
+--------------------------------------------------------------------------------
+Catatan: Segmen path admin diamankan menggunakan environment variable ADMIN_PATH
+(saat ini disetel ke: kelola-artphoria-x9b2).
+
+1. Login Administrator
+   URL Path    : /kelola-artphoria-x9b2/login
+   URL Lengkap : https://artphoria.applab.web.id/kelola-artphoria-x9b2/login
+   Kredensial  : Username: admin  |  Password: AdminArtphoria2026!
+   Deskripsi   : Autentikasi aman pengelola sistem dengan sesi cookie terenkripsi,
+                 proteksi brute-force per IP, dan auto-redirect setelah sesi aktif.
+
+2. Dasbor Manajemen Formulir
+   URL Path    : /kelola-artphoria-x9b2
+   URL Lengkap : https://artphoria.applab.web.id/kelola-artphoria-x9b2
+   Deskripsi   : Dasbor pusat admin berisi ringkasan statistik (KPI Card: Total Form,
+                 Form Aktif, Total Respons, Respons 7 Hari, Rata-rata/Form) dan tabel
+                 daftar formulir lengkap dengan kolom Kode Form 4 digit, status DRAFT/
+                 PUBLISHED/CLOSED, tombol buat baru, duplikasi, dan hapus.
+
+3. Form Builder (Editor & Pengaturan Pertanyaan)
+   URL Path    : /kelola-artphoria-x9b2/forms/[formId]/edit
+   Contoh URL  : https://artphoria.applab.web.id/kelola-artphoria-x9b2/forms/.../edit
+   Deskripsi   : Editor drag/tata urutan pertanyaan interaktif, pengaturan judul & petunjuk,
+                 pengaturan status publikasi, kustomisasi Kode Form 4 Digit, Live Preview
+                 layar desktop & mobile, dan tombol cepat "Lihat Respons".
+
+4. Dasbor Respons & Analitik Data
+   URL Path    : /kelola-artphoria-x9b2/forms/[formId]/responses
+   Contoh URL  : https://artphoria.applab.web.id/kelola-artphoria-x9b2/forms/.../responses
+   Deskripsi   : Pusat pemantauan hasil jawaban siswa/peserta secara lengkap:
+                 - Kartu ringkasan KPI (Total pengisi, pengisi hari ini, estimasi waktu isi).
+                 - Visualisasi grafik: Tren pengisian harian & distribusi jam tersibuk.
+                 - Analisis per pertanyaan: Diagram batang persentase untuk pilihan &
+                   daftar kutipan jawaban untuk esai/teks.
+                 - Tombol "Ekspor CSV": Unduh seluruh data mentah jawaban ke format Excel
+                   (didukung enkripsi UTF-8 dengan BOM agar karakter rapi di Microsoft Excel).
+
+
+D. API ENDPOINTS
+--------------------------------------------------------------------------------
+1. Ekspor Data Respons ke CSV
+   Method & Path : GET /api/admin/kelola-artphoria-x9b2/forms/[formId]/export-csv
+   Deskripsi     : Endpoint terproteksi sesi admin untuk mengunduh berkas .csv data jawaban
+                   secara streaming hemat memori.
+================================================================================
