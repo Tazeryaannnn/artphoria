@@ -1,0 +1,135 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// -------------------------------------------------------------
+// 1. AUTENTIKASI ADMIN & KEAMANAN
+// -------------------------------------------------------------
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  nama         String
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  sessions     Session[]
+
+  @@map("users")
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@map("sessions")
+}
+
+model LoginAttempt {
+  id          String   @id @default(cuid())
+  identifier  String   // Email atau IP pencoba
+  ipAddress   String?
+  success     Boolean
+  attemptedAt DateTime @default(now())
+
+  @@index([identifier, attemptedAt])
+  @@map("login_attempts")
+}
+
+// -------------------------------------------------------------
+// 2. FORM BUILDER & PERTANYAAN
+// -------------------------------------------------------------
+
+enum FormStatus {
+  DRAFT
+  PUBLISHED
+  CLOSED
+}
+
+model Form {
+  id          String     @id @default(cuid())
+  slug        String     @unique // Slug acak unik untuk URL form publik (/f/[slug])
+  judul       String
+  deskripsi   String?
+  status      FormStatus @default(DRAFT)
+  thankYouMsg String?    @default("Terima kasih, tanggapan Anda telah kami rekam.")
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  questions   Question[]
+  responses   Response[]
+
+  @@index([status])
+  @@map("forms")
+}
+
+enum QuestionType {
+  SHORT_TEXT
+  PARAGRAPH
+  MULTIPLE_CHOICE
+  CHECKBOX
+  DROPDOWN
+  DATE
+  LINEAR_SCALE
+}
+
+model Question {
+  id          String       @id @default(cuid())
+  formId      String
+  form        Form         @relation(fields: [formId], references: [id], onDelete: Cascade)
+  tipe        QuestionType
+  label       String
+  deskripsi   String?
+  wajib       Boolean      @default(false)
+  urutan      Int          @default(0)
+  konfigurasi Json?        // Opsi pilihan, batas skala min/max, dsb. dalam format JSON
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  answers     Answer[]
+
+  @@index([formId, urutan])
+  @@map("questions")
+}
+
+// -------------------------------------------------------------
+// 3. RESPONS & JAWABAN AUDIENS
+// -------------------------------------------------------------
+
+model Response {
+  id          String   @id @default(cuid())
+  formId      String
+  form        Form     @relation(fields: [formId], references: [id], onDelete: Cascade)
+  submittedAt DateTime @default(now())
+
+  answers     Answer[]
+
+  @@index([formId, submittedAt])
+  @@index([submittedAt])
+  @@map("responses")
+}
+
+model Answer {
+  id         String   @id @default(cuid())
+  responseId String
+  response   Response @relation(fields: [responseId], references: [id], onDelete: Cascade)
+  questionId String
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  value      String   // Teks jawaban atau serialized JSON string untuk multi-select
+
+  @@unique([responseId, questionId])
+  @@index([responseId])
+  @@index([questionId])
+  @@map("answers")
+}
+

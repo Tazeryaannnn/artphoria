@@ -11,6 +11,7 @@ const navItems = [
   { href: '/tentang', label: 'Tentang' },
   { href: '/kegiatan', label: 'Kegiatan' },
   { href: '/timeline', label: 'Timeline' },
+  { href: '/f', label: 'Form & Ujian' },
   { href: '/partnership', label: 'Partnership' },
   { href: '/galeri', label: 'Galeri' },
   { href: '/kontak', label: 'Kontak & FAQ' },

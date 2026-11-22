@@ -1,0 +1,161 @@
+'use client';
+
+import * as React from 'react';
+import { useRouter } from 'next/navigation';
+import Link from 'next/link';
+import Image from 'next/image';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { ArrowRight, KeyRound, ArrowLeft, BookOpen, Sparkles } from 'lucide-react';
+
+export default function FormCodeLookupPage() {
+  const router = useRouter();
+  const [code, setCode] = React.useState('');
+  const [error, setError] = React.useState('');
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setError('');
+
+    let cleanCode = code.trim();
+    if (!cleanCode) {
+      setError('Harap masukkan kode form atau kode ujian.');
+      return;
+    }
+
+    // Jika pengguna menempelkan URL lengkap (misal: https://.../f/demo-artphoria-2026 atau /f/demo)
+    if (cleanCode.includes('/f/')) {
+      const parts = cleanCode.split('/f/');
+      cleanCode = parts[parts.length - 1].split('?')[0].split('#')[0].trim();
+    } else if (cleanCode.startsWith('f/')) {
+      cleanCode = cleanCode.substring(2).trim();
+    }
+
+    // Bersihkan karakter garis miring di ujung
+    cleanCode = cleanCode.replace(/^[\/]+|[\/]+$/g, '');
+
+    if (!cleanCode) {
+      setError('Format kode formulir tidak valid.');
+      return;
+    }
+
+    router.push(`/f/${encodeURIComponent(cleanCode)}`);
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col justify-between bg-[#FBFBFE]">
+      {/* Top Bar Navigasi Kembali */}
+      <header className="border-b border-[#E2E0EC] bg-[#FBFBFE]/80 backdrop-blur-xs py-3.5 px-4 sm:px-6">
+        <div className="mx-auto max-w-4xl flex items-center justify-between">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 text-xs font-medium text-[#504E72] hover:text-[#0F1533] transition-colors"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            <span>Kembali ke Website Artphoria</span>
+          </Link>
+
+          <Link href="/" className="flex items-center gap-2">
+            <Image
+              src="/logo-artphoria.jpg"
+              alt="Logo Artphoria"
+              width={26}
+              height={26}
+              className="h-6.5 w-6.5 object-contain rounded"
+            />
+            <span className="text-xs font-bold tracking-tight text-[#0F1533]">Artphoria</span>
+          </Link>
+        </div>
+      </header>
+
+      {/* Main Card Input Kode Form */}
+      <main className="flex-1 flex items-center justify-center p-4 sm:p-6">
+        <div className="w-full max-w-md">
+          <div className="rounded-2xl border border-[#E2E0EC] bg-white p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="text-center space-y-2">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F3E8FF] text-[#58428B] mb-3">
+                <KeyRound className="h-6 w-6" />
+              </div>
+              <h1 className="text-xl font-bold tracking-tight text-[#0F1533]">
+                Akses Formulir &amp; Ujian
+              </h1>
+              <p className="text-xs text-[#504E72] leading-relaxed">
+                Masukkan <strong>4 digit kode ujian</strong> atau formulir yang diberikan oleh guru/panitia.
+              </p>
+            </div>
+
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="space-y-2">
+                <label htmlFor="form-code" className="block text-xs font-semibold text-[#0F1533] text-center">
+                  Kode Akses Formulir (4 Digit Angka)
+                </label>
+                <div className="relative max-w-[260px] mx-auto">
+                  <Input
+                    id="form-code"
+                    type="text"
+                    value={code}
+                    onChange={(e) => {
+                      setCode(e.target.value);
+                      if (error) setError('');
+                    }}
+                    placeholder="Contoh: 2026"
+                    className="h-13 text-center font-mono text-2xl font-bold tracking-[0.25em] text-[#58428B] bg-[#F6F5FA] border-2 border-[#E2E0EC] focus:border-[#58428B] placeholder:tracking-normal placeholder:font-sans placeholder:text-sm placeholder:font-normal rounded-xl"
+                    autoFocus
+                  />
+                </div>
+                {error && (
+                  <p className="text-[11px] text-red-500 font-medium text-center animate-in fade-in">
+                    {error}
+                  </p>
+                )}
+              </div>
+
+              <Button
+                type="submit"
+                className="w-full h-11 bg-[#58428B] hover:bg-[#483572] text-[#FBFBFE] text-xs sm:text-sm font-semibold rounded-xl shadow-xs transition-colors cursor-pointer"
+              >
+                <span>Masuk ke Lembar Formulir</span>
+                <ArrowRight className="h-4 w-4 ml-1.5" />
+              </Button>
+            </form>
+
+            {/* Quick Demo Hint */}
+            <div className="rounded-xl border border-dashed border-[#E2E0EC] bg-[#F6F5FA] p-3.5 text-xs text-[#504E72] space-y-1.5 text-center">
+              <div className="flex items-center justify-center gap-1.5 font-semibold text-[#0F1533]">
+                <Sparkles className="h-3.5 w-3.5 text-[#58428B]" />
+                <span>Kode Uji Coba:</span>
+              </div>
+              <p className="text-[11px] text-[#504E72] leading-relaxed">
+                Ingin mencoba langsung? Klik tombol di bawah ini:
+              </p>
+              <div className="pt-0.5">
+                <button
+                  type="button"
+                  onClick={() => setCode('2026')}
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#58428B] hover:text-[#483572] bg-white border border-[#E2E0EC] px-3 py-1 rounded-lg shadow-2xs hover:border-[#58428B] transition-colors cursor-pointer"
+                >
+                  <span>Gunakan Kode: 2026</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Ajakan membaca materi website terlebih dahulu */}
+            <div className="pt-3 border-t border-[#E2E0EC] flex items-center justify-center gap-1.5 text-xs text-[#504E72]">
+              <BookOpen className="h-3.5 w-3.5 text-[#58428B]" />
+              <span>Belum membaca materi festival?</span>
+              <Link href="/kegiatan" className="font-semibold text-[#58428B] hover:underline">
+                Pelajari di sini
+              </Link>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      {/* Footer */}
+      <footer className="py-4 text-center text-[11px] text-[#717295] border-t border-[#E2E0EC]">
+        Artphoria Festival &middot; Echoes of the Mind
+      </footer>
+    </div>
+  );
+}
+
