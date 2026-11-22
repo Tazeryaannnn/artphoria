@@ -14,7 +14,7 @@ async function main(): Promise<void> {
   const prisma = new PrismaClient();
 
   try {
-    const demoSlug = 'demo-artphoria-2026';
+    const demoSlug = '2026';
 
     // 2. Cegah duplikasi data bila sudah pernah dijalankan
     const existing = await prisma.form.findUnique({
